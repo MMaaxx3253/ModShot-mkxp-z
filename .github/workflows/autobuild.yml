@@ -85,7 +85,12 @@ jobs:
         if: steps.cache-deps.outputs.cache-hit != 'true'
         working-directory: ${{ github.workspace }}/windows
         shell: msys2 {0}
-        run: make LTO=0
+        env:
+          CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+        run: |
+          # If windows/Makefile calls cmake directly and ignores env, patch libogg's CMakeLists.txt
+          # once it's extracted, or wrap cmake in a tiny shim inside PATH for this step.
+          make LTO=0
 
       - name: Build ModShot
         shell: msys2 {0}
