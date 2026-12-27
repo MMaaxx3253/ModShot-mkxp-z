@@ -813,11 +813,13 @@ $(DLDIR)/$(DLARCH)/ruby/Makefile: $(DLDIR)/$(DLARCH)/ruby/configure
 ifeq ($(LTO),1)
 	@cd $(DLDIR)/$(DLARCH)/ruby; \
 	export $(AC_ENV); \
+	export ac_cv_func_clock_gettime=yes ac_cv_func_clock_getres=yes; \
 	export CFLAGS="$$CFLAGS -flto"; \
 	export LDFLAGS="$$LDFLAGS -flto"; \
 	./configure $(AC_ARGS) $(RUBY_ARGS)
 else
-	@cd $(DLDIR)/$(DLARCH)/ruby; $(CONFIGURE) $(RUBY_ARGS)
+	@cd $(DLDIR)/$(DLARCH)/ruby; \
+	ac_cv_func_clock_gettime=yes ac_cv_func_clock_getres=yes $(CONFIGURE) $(RUBY_ARGS)
 endif
 
 $(DLDIR)/$(DLARCH)/ruby/configure: $(DLDIR)/$(DLARCH)/ruby/configure.ac
