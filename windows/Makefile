@@ -806,20 +806,21 @@ $(BINDIR)/$(RUBY_PREFIX)ruby310.dll: $(DLDIR)/$(DLARCH)/ruby/$(RUBY_PREFIX)ruby3
 
 $(DLDIR)/$(DLARCH)/ruby/$(RUBY_PREFIX)ruby310.dll: $(DLDIR)/$(DLARCH)/ruby/Makefile
 	@printf "\e[94m=>\e[0m \e[36mBuilding Ruby...\e[0m\n"
-	@cd $(DLDIR)/$(DLARCH)/ruby; make -j $(NPROC)
+	@cd $(DLDIR)/$(DLARCH)/ruby; \
+	sed -i 's/^clock_gettime(/static int ruby_skip_clock_gettime(/; s/^clock_getres(/static int ruby_skip_clock_getres(/' win32/win32.c; \
+	rm -f win32/win32.o; \
+	make -j $(NPROC)
 
 $(DLDIR)/$(DLARCH)/ruby/Makefile: $(DLDIR)/$(DLARCH)/ruby/configure
 	@printf "\e[94m=>\e[0m \e[36mConfiguring Ruby...\e[0m\n"
 ifeq ($(LTO),1)
 	@cd $(DLDIR)/$(DLARCH)/ruby; \
 	export $(AC_ENV); \
-	export ac_cv_func_clock_gettime=yes ac_cv_func_clock_getres=yes; \
 	export CFLAGS="$$CFLAGS -flto"; \
 	export LDFLAGS="$$LDFLAGS -flto"; \
 	./configure $(AC_ARGS) $(RUBY_ARGS)
 else
-	@cd $(DLDIR)/$(DLARCH)/ruby; \
-	ac_cv_func_clock_gettime=yes ac_cv_func_clock_getres=yes $(CONFIGURE) $(RUBY_ARGS)
+	@cd $(DLDIR)/$(DLARCH)/ruby; $(CONFIGURE) $(RUBY_ARGS)
 endif
 
 $(DLDIR)/$(DLARCH)/ruby/configure: $(DLDIR)/$(DLARCH)/ruby/configure.ac
