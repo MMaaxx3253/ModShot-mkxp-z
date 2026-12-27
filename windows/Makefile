@@ -73,7 +73,7 @@ INCDIR := $(PREFIX)/include
 PKGDIR := $(PREFIX)/lib/pkgconfig
 
 # Variables for compiling
-CFLAGS  := -O3 -I$(INCDIR)
+CFLAGS  := -O3 -I$(INCDIR) -std=gnu17
 LDFLAGS := -L$(LIBDIR)
 
 # Environment variables
