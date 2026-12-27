@@ -754,7 +754,10 @@ libffi: init $(LIBDIR)/libffi.a
 
 $(LIBDIR)/libffi.a: $(DLDIR)/$(DLARCH)/libffi/Makefile
 	@printf "\e[94m=>\e[0m \e[36mBuilding libffi...\e[0m\n"
-	@cd $(DLDIR)/$(DLARCH)/libffi; make -j $(NPROC) && make install
+	@cd $(DLDIR)/$(DLARCH)/libffi; \
+	make -j $(NPROC) || true; \
+	sub=$$(find . -maxdepth 2 -name 'libffi.la' -exec dirname {} \; | head -n1); \
+	test -n "$$sub" && make -C "$$sub" install-libLTLIBRARIES install-nodist_includesHEADERS || make install
 
 $(DLDIR)/$(DLARCH)/libffi/Makefile: $(DLDIR)/$(DLARCH)/libffi/configure
 	@printf "\e[94m=>\e[0m \e[36mConfiguring libffi...\e[0m\n"
