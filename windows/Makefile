@@ -698,7 +698,8 @@ $(DLDIR)/openal/$(BDIR)/libOpenAL32.a: $(DLDIR)/openal/$(BDIR)/Makefile
 
 $(DLDIR)/openal/$(BDIR)/Makefile: $(DLDIR)/openal/CMakeLists.txt
 	@printf "\e[94m=>\e[0m \e[36mConfiguring OpenAL...\e[0m\n"
-	@cd $(DLDIR)/openal; $(CMAKE) $(OPTS_OPENAL)
+	@grep -q 'cstdint' $(DLDIR)/openal/alc/alu.h || sed -i '1i #include <cstdint>' $(DLDIR)/openal/alc/alu.h
+	@cd $(DLDIR)/openal; $(CMAKE) -DCMAKE_CXX_FLAGS="$(CFLAGS) -include cstdint" $(OPTS_OPENAL)
 
 $(DLDIR)/openal/CMakeLists.txt:
 	@printf "\e[94m=>\e[0m \e[36mDownloading OpenAL 1.23.1...\e[0m\n"
