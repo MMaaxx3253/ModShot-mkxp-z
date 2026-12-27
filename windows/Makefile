@@ -807,7 +807,7 @@ $(BINDIR)/$(RUBY_PREFIX)ruby310.dll: $(DLDIR)/$(DLARCH)/ruby/$(RUBY_PREFIX)ruby3
 $(DLDIR)/$(DLARCH)/ruby/$(RUBY_PREFIX)ruby310.dll: $(DLDIR)/$(DLARCH)/ruby/Makefile
 	@printf "\e[94m=>\e[0m \e[36mBuilding Ruby...\e[0m\n"
 	@cd $(DLDIR)/$(DLARCH)/ruby; \
-	sed -i 's/^clock_gettime(/static int ruby_skip_clock_gettime(/; s/^clock_getres(/static int ruby_skip_clock_getres(/' win32/win32.c; \
+	python3 -c 'import pathlib, re; p = pathlib.Path("win32/win32.c"); s = p.read_text(); s = re.sub(r"(?ms)^(?:static\s+)?(?:int\s+)?(?:ruby_skip_)?clock_gettime\b.*?\n\}\n", "#if 0\n\\g<0>#endif\n", s, count=1); s = re.sub(r"(?ms)^(?:static\s+)?(?:int\s+)?(?:ruby_skip_)?clock_getres\b.*?\n\}\n", "#if 0\n\\g<0>#endif\n", s, count=1); p.write_text(s)'; \
 	rm -f win32/win32.o; \
 	make -j $(NPROC)
 
