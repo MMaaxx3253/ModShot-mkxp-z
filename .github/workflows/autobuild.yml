@@ -69,6 +69,7 @@ jobs:
             git
             vim
             ruby
+            bison
             mingw-w64-${{ matrix.env }}-gcc
             mingw-w64-${{ matrix.env }}-autotools
             mingw-w64-${{ matrix.env }}-cmake
